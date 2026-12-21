@@ -1,0 +1,5 @@
+[
+  {"id":"q1","status":"answered","sources":["dispatch"],"criterion":"Give eight active jobs per worker and cite the dispatch settings. Do not treat this as a queue-wide limit."},
+  {"id":"q2","status":"conflict","sources":["operations","protocol"],"criterion":"Cite three and five retries from the respective documents for the same scope. Identify the contradiction without choosing one value."},
+  {"id":"q3","status":"not-established","sources":["archive","visibility"],"criterion":"State that no deletion interval is established. Explain with citations why seven days of visibility is not an archive deletion rule."}
+]

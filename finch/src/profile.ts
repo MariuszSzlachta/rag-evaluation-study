@@ -1,0 +1,17 @@
+export const profile = Object.freeze({
+  version: "finch-1",
+  origin: "http://127.0.0.1:11434",
+  ollama: "0.30.8",
+  embedding: "nomic-embed-text:v1.5",
+  embeddingDigest: "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  dimensions: 768,
+  model: "qwen3:8b",
+  modelDigest: "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  metadataMs: 5000,
+  embeddingMs: 120000,
+  generationMs: 240000,
+  responseBytes: 1048576,
+  context: 8192,
+  output: 768,
+  maxPromptBytes: 6000,
+});

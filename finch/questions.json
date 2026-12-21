@@ -1,0 +1,5 @@
+[
+  {"id":"q1","text":"How many active jobs can one Finch 2.4 worker hold at once?"},
+  {"id":"q2","text":"How many retries after the initial attempt does a failed delivery get by default in Finch 2.4 in the standard region without a customer override?"},
+  {"id":"q3","text":"After how many days does Finch 2.4 delete an archived job result?"}
+]

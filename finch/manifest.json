@@ -1,0 +1,13 @@
+{
+  "version": "finch-1",
+  "sha256": {
+    "corpus/archive.md": "605bd8cb7560e87d894065826dfd491fea1f90dffd13c7d40ae3baaa12725e02",
+    "corpus/dispatch.md": "b50a1ca57943aa48faa74e2f70381de0509963480571619f28e39df0db95593e",
+    "corpus/leases.md": "ad931b103f43c57d839d2c02484fb429d1abaf6deb738b245d5eeedfaf9aa2b1",
+    "corpus/operations.md": "c851cc95db1e0b58acb8b497e76a9a5ff3d07218fd4d5784e9564034094c1feb",
+    "corpus/protocol.md": "c7f831b286819931b3bd2d9b7dfb68b6358dc91c6eef9d6dbe42c54e79dc116e",
+    "corpus/visibility.md": "4b53f6674bd214dc74dd10f29dc4489c1b413ea4545434265ceb4d20e14552fd",
+    "questions.json": "e8e7f4af62cd1746bdc9035def847cd27b7a27ec7a988fb0bc153c1accd914c0",
+    "rubric.json": "95a09a1d3ffacb532cd3fc4c762d7a54624e06fedb4e4d2a88c005112351857b"
+  }
+}

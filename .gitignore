@@ -1,0 +1,6 @@
+.idea/
+node_modules/
+finch/.coverage-*/
+finch/run-*/
+*.worksheet.json
+.DS_Store

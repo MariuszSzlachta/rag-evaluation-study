@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <title>When retrieval succeeds and the answer fails · Finch</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #122f38;
+        --accent: #006557;
+        --paper: #f8f6ef;
+        --line: #c5cec7;
+        --mint: #a6f2cc;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          clamp(1rem, 1.35vw, 1.23rem)/1.6 system-ui,
+          sans-serif;
+      }
+      header,
+      section,
+      footer {
+        padding: clamp(2rem, 6vw, 5.5rem) max(6vw, calc((100vw - 58rem) / 2));
+      }
+      header,
+      footer {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      nav,
+      .label {
+        font:
+          600 0.79rem/1.5 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--mint);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.26em;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        letter-spacing: -0.04em;
+        font-weight: 400;
+        text-wrap: balance;
+        line-height: 1.04;
+      }
+      h1 {
+        font-size: clamp(2.55rem, 6.6vw, 5.5rem);
+        margin: 0.72em 0 0.45em;
+      }
+      h1 em,
+      footer .label {
+        color: var(--mint);
+      }
+      h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        margin: 0.55em 0;
+      }
+      p {
+        max-width: 65ch;
+        margin: 0.8rem 0;
+      }
+      header p {
+        font-size: 1.12em;
+        color: #e0eae5;
+      }
+      section {
+        border-bottom: 1px solid var(--line);
+      }
+      .label,
+      b,
+      strong {
+        color: var(--accent);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+      .pair p {
+        border-top: 2px solid var(--ink);
+        padding-top: 1rem;
+        margin: 0;
+      }
+      strong {
+        font-size: clamp(2.7rem, 6vw, 4.7rem);
+        line-height: 1.15;
+        display: block;
+        letter-spacing: -0.055em;
+        font-variant-numeric: tabular-nums;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+        margin: 2rem 0;
+      }
+      td,
+      th {
+        padding: 0.75rem 0.4rem;
+        text-align: right;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        line-height: 1.25;
+        font-size: 0.85em;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      blockquote {
+        border-left: 3px solid var(--accent);
+        padding-left: 1.2em;
+        margin: 1.5em 0;
+        font:
+          1.25em/1.45 Georgia,
+          serif;
+      }
+      footer a {
+        display: inline-block;
+        margin-top: 1em;
+        color: var(--mint);
+      }
+      @media (max-width: 550px) {
+        table {
+          font-size: 0.88rem;
+          table-layout: fixed;
+        }
+        td,
+        th {
+          padding: 0.65rem 0.15rem;
+          overflow-wrap: anywhere;
+        }
+        th:first-child {
+          width: 40%;
+        }
+      }
+      @media print {
+        header,
+        section,
+        footer {
+          break-inside: avoid;
+          padding: 1.5rem 0;
+        }
+        * {
+          background: white !important;
+          color: black !important;
+        }
+        a {
+          display: none !important;
+        }
+        body {
+          font-size: 11pt;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <nav aria-label="Contents">
+        <span>Finch / Engineering study</span>
+        <a href="#case">Jump to the conflict ↓</a>
+      </nav>
+      <h1>
+        When retrieval succeeds
+        <em>and the answer fails</em>
+      </h1>
+      <p>
+        Every question returned a relevant document. Only three of the twenty baseline answers
+        earned full credit. Where did the evidence get lost?
+      </p>
+    </header>
+    <main>
+      <section>
+        <div class="label">01 / Baseline · 15 private documents</div>
+        <h2>Finding a document is only the first step.</h2>
+        <div class="pair">
+          <p>
+            <strong>20/20</strong>
+            questions returned at least one expected document in the top five chunks.
+          </p>
+          <p>
+            <strong>11/40</strong>
+            correctness points came from three full and five partial answers.
+          </p>
+        </div>
+        <p>
+          Twelve answers scored zero. The reviewer knew the strategy and could see the answer key. A
+          passage from the right handbook can still omit the exception that changes the answer.
+        </p>
+      </section>
+      <section>
+        <div class="label">02 / Retrieval · 20 questions per strategy</div>
+        <h2>Coverage and rank told different stories.</h2>
+        <p>
+          Fixed windows returned the largest share of expected documents on average. Splitting at
+          headings tended to bring the first relevant document closer to the top.
+        </p>
+        <table aria-label="Mean retrieval scores">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Recall at five</th>
+              <th>Reciprocal rank</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fixed windows</td>
+              <td><b>98.33%</b></td>
+              <td>0.8750</td>
+            </tr>
+            <tr>
+              <td>Heading boundaries</td>
+              <td>96.67%</td>
+              <td><b>0.9083</b></td>
+            </tr>
+            <tr>
+              <td>Hybrid search</td>
+              <td>95.00%</td>
+              <td>0.8667</td>
+            </tr>
+            <tr>
+              <td>Hybrid with metadata</td>
+              <td>95.00%</td>
+              <td>0.8333</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          We narrowed the study after reviewing the baseline. The other three strategies have no
+          answer scores, so the table cannot tell us which system would answer best.
+        </p>
+      </section>
+      <section>
+        <div class="label">03 / Citation review · baseline only</div>
+        <h2>Did the cited passage support the claim?</h2>
+        <div class="pair">
+          <p>
+            <strong>87/158</strong>
+            claims had support in their cited passages. Longer answers carry more weight in this
+            count.
+          </p>
+          <p>
+            <strong>52.53%</strong>
+            mean support when each question carries equal weight. Empty answers count as zero.
+          </p>
+        </div>
+        <p>
+          A correct statement can still cite the wrong section. We checked each claim against its
+          own citations.
+        </p>
+      </section>
+      <section id="case">
+        <div class="label">04 / Finch · separate fictional example</div>
+        <h2>How many retries should a worker make?</h2>
+        <p>
+          Two equally authoritative sources describe the same delivery policy. The model received
+          both.
+        </p>
+        <blockquote>
+          The handbook allows
+          <b>three retries</b>
+          after the initial attempt.
+          <br />
+          The protocol allows
+          <b>five retries</b>
+          under the same conditions.
+        </blockquote>
+        <p>
+          The model cited both limits and linked the claims as contradictory. It also set the status
+          to
+          <code>answered</code>. A client reading that field alone would miss the conflict.
+        </p>
+        <p>
+          The validator rejected the combination. The reviewer expected
+          <code>conflict</code>
+          and an explanation of why neither source takes precedence.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="label">05 / Design implications</div>
+      <h2>What should an engineer inspect?</h2>
+      <p>
+        Start with the exact passages the model received. Look for the qualification that changes
+        the answer. Then check each claim against its citation and compare the final status with the
+        evidence.
+      </p>
+      <p>
+        Finch illustrates these checks on three fictional cases. Its outcomes cannot estimate the
+        error rate in production.
+      </p>
+      <a href="#top">Back to the beginning ↑</a>
+    </footer>
+  </body>
+</html>

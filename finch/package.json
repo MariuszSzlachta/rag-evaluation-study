@@ -1,0 +1,32 @@
+{
+  "name": "finch-rag-reproduction",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "demo": "node --import tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/check-unit-tests.mjs && node scripts/check-entrypoint.mjs && node --import tsx --test \"src/**/*.test.ts\"",
+    "coverage": "node scripts/check-unit-tests.mjs && node scripts/coverage.mjs"
+  },
+  "imports": {
+    "#answers/*": "./src/core/answers/*.ts",
+    "#chunking/*": "./src/core/chunking/*.ts",
+    "#embeddings/*": "./src/core/embeddings/*.ts",
+    "#ingestion/*": "./src/core/ingestion/*.ts",
+    "#retrieval/*": "./src/core/retrieval/*.ts",
+    "#shared/*": "./src/core/shared/*.ts"
+  },
+  "dependencies": {
+    "js-tiktoken": "1.0.21",
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "tsx": "4.20.4",
+    "typescript": "5.9.2"
+  }
+}
